@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070b17" />
+  <title>STARDUST // Echoes of Eternity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <div id="hud" class="hidden">
+      <header class="topbar">
+        <div class="brand"><div class="brand-mark">✦</div><div><b>STARDUST</b><span> ECHOES OF ETERNITY</span></div></div>
+        <div class="region"><i></i><div><small>LOCATION</small><strong id="region-name">MORIOH DISTRICT</strong></div></div>
+        <div class="event-chip"><span class="event-star">✧</span><div><small id="event-label">METEOR SHOWER IN</small><strong id="event-clock">05:00</strong></div><button id="signal-btn" title="Call the meteor event">↯</button></div>
+        <button id="pause-btn" class="icon-btn">Ⅱ</button>
+      </header>
+      <section class="player-card panel">
+        <div class="portrait"><span id="portrait-initial">J</span><i class="online-dot"></i></div>
+        <div class="player-info"><div class="name-line"><b>ROGUE SOUL</b><span id="level-label">LV. 01</span></div><div class="bar-label"><span>VITALITY</span><span id="health-text">100 / 100</span></div><div class="meter health"><i id="health-fill"></i></div><div class="bar-label energy-label"><span>STAND ENERGY</span><span id="energy-text">100 / 100</span></div><div class="meter energy"><i id="energy-fill"></i></div></div>
+      </section>
+      <section class="stand-card panel"><div class="stand-orb" id="stand-orb">✦</div><div class="stand-copy"><small>BOUND STAND <span class="rarity">✧ RARE</span></small><strong id="stand-name">THE WORLD</strong><span id="stand-subtitle">THE KING OF THE MOMENT</span></div><button id="summon-btn" class="summon">SUMMON <kbd>Z</kbd></button></section>
+      <div class="quest panel"><div class="quest-icon">⌖</div><div><small>FIELD DIRECTIVE <span>01</span></small><strong id="quest-text">Find your way through Morioh.</strong></div><span class="quest-arrow">↗</span></div>
+      <div class="minimap panel"><div class="map-title"><span>◉ NEARBY</span><span>•••</span></div><div class="map-inner"><div class="map-roads"></div><span class="map-player">▲</span><span class="map-point p1"></span><span class="map-point p2"></span><span class="map-label">MORIOH</span></div><div class="map-coords"><span>SECTOR 07 / EAST</span><span id="coords">X 000 · Z 000</span></div></div>
+      <div class="ability-dock"><div class="dock-heading"><span>STAND ARSENAL</span><span id="combo-label">COMBO ×1</span></div><div id="abilities" class="ability-list"></div></div>
+      <div class="hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>MOVE</span><span class="hint-sep"></span><span class="keycap">SHIFT</span><span>SPRINT</span><span class="hint-sep"></span><span class="keycap">F</span><span>STRIKE</span></div>
+      <div id="toast" class="toast"></div>
+      <div id="event-banner" class="event-banner"></div>
+      <div id="cosmic-overlay"><div class="cosmic-ring"></div><div class="cosmic-copy"><small>MADE IN HEAVEN · COSMIC RESET</small><strong>THE UNIVERSE<br/>IS REBORN</strong><span>ALL THINGS RETURN TO ZERO</span></div></div>
+      <div class="mobile-controls"><div class="move-pad"><div id="joystick" class="joystick"><div class="joy-knob"></div></div></div><div class="mobile-actions"><button data-action="attack">STRIKE</button><button data-action="ability1">✦</button><button data-action="ability2">Ⅱ</button><button data-action="ability3">↯</button></div></div>
+    </div>
+    <section id="welcome" class="welcome-screen">
+      <div class="welcome-nav"><div class="brand"><div class="brand-mark">✦</div><div><b>STARDUST</b><span> ECHOES OF ETERNITY</span></div></div><div class="nav-status"><i></i> OPEN WORLD / SINGLE PLAYER</div><div class="version">BUILD 0.9.4</div></div>
+      <div class="welcome-content"><div class="eyebrow"><span></span> A NEW FATE IS CALLING <span></span></div><h1>THE WILL<br/>TO <em>CHANGE</em><br/>FATE.</h1><p class="intro">A strange light has fallen over Morioh. Awaken your Stand, uncover its power, and decide what happens when time itself begins to unravel.</p>
+        <div class="stand-select-label">CHOOSE YOUR FIRST BOND <span>01 / 03</span></div>
+        <div id="stand-options" class="stand-options">
+          <button class="stand-option selected" data-stand="world"><span class="option-symbol world-symbol">Ⅱ</span><span class="option-text"><b>THE WORLD</b><small>TIME DOMINION · BALANCED</small></span><span class="option-arrow">↗</span></button>
+          <button class="stand-option" data-stand="diamond"><span class="option-symbol diamond-symbol">◇</span><span class="option-text"><b>CRAZY DIAMOND</b><small>RESTORATION · SUPPORT</small></span><span class="option-arrow">↗</span></button>
+          <button class="stand-option heaven-option" data-stand="heaven"><span class="option-symbol heaven-symbol">☼</span><span class="option-text"><b>MADE IN HEAVEN</b><small>CELESTIAL · ARROW CHANCE</small></span><span class="rare-tag">12%</span></button>
+        </div>
+        <button id="start-btn" class="start-btn"><span>ENTER MORIOH</span><span>→</span></button><div class="start-note">YOUR STORY BEGINS HERE <span>✦</span> NO DESTINY IS FINAL</div>
+      </div>
+      <div class="welcome-art"><div class="art-sun"></div><div class="art-grid"></div><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-silhouette"><div class="sil-head"></div><div class="sil-body"></div><div class="sil-arm arm-a"></div><div class="sil-arm arm-b"></div><div class="sil-leg leg-a"></div><div class="sil-leg leg-b"></div></div><div class="art-stand"><div class="sil-head"></div><div class="sil-body"></div><div class="sil-arm arm-a"></div><div class="sil-arm arm-b"></div></div><div class="art-word">運命</div><div class="art-caption">“I, GIORNO GIOVANNA, HAVE A DREAM.”<small>— A WILL THAT TRANSCENDS TIME</small></div><div class="art-glint glint-one">✧</div><div class="art-glint glint-two">✦</div></div>
+      <div class="welcome-footer"><span>◉ MORIOH, JAPAN</span><span>THE STARS HAVE ALIGNED</span><span>© STARDUST ARCHIVE</span></div>
+    </section>
+    <div id="pause-modal" class="modal hidden"><div class="modal-card"><span class="modal-eyebrow">A MOMENT BETWEEN MOMENTS</span><h2>PAUSED</h2><p>The city is waiting for you.</p><button id="resume-btn" class="start-btn"><span>RETURN TO MORIOH</span><span>→</span></button></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
